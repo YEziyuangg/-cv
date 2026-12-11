@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grace · Dripping Honey 我的个人小站</title>
+<link href="https://fonts.googleapis.com/css2?family=Parisienne&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Serif+SC:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#faf5ef; --ivory:#fffdf9; --pink-1:#fdeef2; --pink-2:#f9d7e0;
+  --pink-3:#f3b9c9; --pink-4:#e893ab; --rose:#a56b5c; --rose-2:#b98a7d;
+  --gold:#cfa678; --ink:#7a5c52;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html,body{height:100%;}
+body{
+  font-family:'Noto Serif SC','Cormorant Garamond',serif;
+  color:var(--ink); overflow:hidden; background:var(--cream);
+}
+::selection{background:var(--pink-2);}
+
+/* ================= top nav ================= */
+#topnav{
+  position:fixed;top:0;left:0;right:0;height:58px;z-index:100;
+  display:flex;align-items:center;justify-content:center;gap:26px;
+  background:rgba(255,253,249,.88);backdrop-filter:blur(8px);
+  border-bottom:1px solid rgba(207,166,120,.18);
+}
+#topnav .logo{
+  position:absolute;left:24px;font-family:'Parisienne',cursive;font-size:24px;color:var(--rose);cursor:pointer;user-select:none;
+}
+#topnav a{
+  font-size:12.5px;letter-spacing:1.5px;color:var(--rose-2);text-decoration:none;cursor:pointer;
+  padding-bottom:3px;border-bottom:1.5px solid transparent;transition:.25s;
+}
+#topnav a em{font-style:normal;color:#cba094;margin-left:3px;font-size:11.5px;}
+#topnav a:hover{color:var(--rose);}
+#topnav a.on{color:var(--rose);border-bottom-color:var(--gold);}
+#langBtn{
+  position:absolute;right:22px;display:flex;align-items:center;gap:7px;cursor:pointer;user-select:none;
+  background:#fff;border:1.5px solid var(--pink-3);color:var(--rose);border-radius:999px;
+  padding:6px 14px;font-size:12px;letter-spacing:1px;box-shadow:0 3px 10px rgba(232,147,171,.25);transition:.25s;
+  font-family:'Noto Serif SC',serif;
+}
+#langBtn:hover{transform:translateY(-1px);box-shadow:0 5px 14px rgba(232,147,171,.35);}
+#langBtn .globe{font-size:13px;}
+
+/* ================= screens ================= */
+.screen{
+  display:none;position:fixed;inset:0;overflow:hidden;
+}
+.screen.active{display:block;animation:fadeIn .7s ease both;}
+@keyframes fadeIn{from{opacity:0;transform:scale(1.015);}to{opacity:1;transform:scale(1);}}
+
+.spark{position:absolute;color:var(--pink-3);opacity:.55;animation:tw 3s ease-in-out infinite;pointer-events:none;text-shadow:0 1px 0 #fff;}
+@keyframes tw{0%,100%{opacity:.25;transform:translateY(0) scale(1);}50%{opacity:.75;transform:translateY(-8px) scale(1.15);}}
+.pearl{position:absolute;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#f0dcc9 60%,#d8bd9f);box-shadow:0 2px 4px rgba(160,120,90,.25);pointer-events:none;}
+
+/* shared pill */
+.pill{
+  position:absolute;left:50%;bottom:26px;transform:translateX(-50%);z-index:25;
+  background:rgba(255,255,255,.92);border:1px solid var(--pink-3);border-radius:999px;
+  padding:10px 30px;font-size:13px;letter-spacing:2px;color:var(--rose);white-space:nowrap;
+  box-shadow:0 4px 14px rgba(232,147,171,.3);
+}
+.pill b{font-family:'Cormorant Garamond',serif;font-style:italic;margin-right:10px;font-size:14px;}
+
+/* ================= HOME ================= */
+#home{background:
+  radial-gradient(ellipse 60% 90% at 0% 50%,rgba(247,205,216,.55),transparent 60%),
+  radial-gradient(ellipse 60% 90% at 100% 50%,rgba(247,205,216,.55),transparent 60%),
+  radial-gradient(ellipse 80% 60% at 50% 110%,rgba(250,228,233,.7),transparent 70%),
+  linear-gradient(180deg,#fdf8f2,#f9efe7);}
+#home .curtain{position:absolute;top:0;bottom:0;width:13%;opacity:.75;pointer-events:none;}
+#home .curtain.l{left:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.9) 0 8px,rgba(246,214,222,.5) 8px 16px);}
+#home .curtain.r{right:0;background:repeating-linear-gradient(90deg,rgba(246,214,222,.5) 0 8px,rgba(255,255,255,.9) 8px 16px);}
+#home .center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding-top:50px;}
+#home .script{font-family:'Parisienne',cursive;font-size:clamp(56px,7vw,78px);color:var(--rose);text-shadow:0 2px 0 #fff;}
+#home .zh-sub{font-size:clamp(15px,1.6vw,19px);letter-spacing:10px;color:var(--rose-2);}
+.heart-wrap{position:relative;width:min(430px,56vh);aspect-ratio:300/280;margin:2px 0;}
+.heart-wrap svg{position:absolute;inset:0;width:100%;height:100%;}
+.heart-photo{
+  position:absolute;left:50%;top:53%;transform:translate(-50%,-50%);
+  width:41%;aspect-ratio:118/128;background:#ece7e2;border-radius:8px;z-index:5;overflow:hidden;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+  color:#b7a79e;font-size:12px;letter-spacing:2px;border:1px dashed #d8c7bd;
+}
+.heart-photo img{width:100%;height:100%;object-fit:cover;display:none;}
+.heart-photo .cam{width:30px;height:24px;border:2px solid #c3b0a5;border-radius:5px;position:relative;}
+.heart-photo .cam::after{content:'';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:10px;height:10px;border:2px solid #c3b0a5;border-radius:50%;}
+.enter-btn{
+  margin-top:4px;display:inline-flex;align-items:center;gap:10px;cursor:pointer;
+  background:#fff;border:1px solid var(--pink-3);color:var(--rose);
+  padding:15px 44px;border-radius:999px;font-size:16px;letter-spacing:4px;
+  box-shadow:0 6px 18px rgba(232,147,171,.25);transition:.3s;font-family:'Noto Serif SC',serif;
+}
+.enter-btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(232,147,171,.4);background:#fffafc;}
+.enter-btn .arr{color:var(--gold);}
+
+/* ================= HOUSE ================= */
+#house{background:
+  repeating-linear-gradient(45deg,rgba(244,196,209,.28) 0 2px,transparent 2px 26px),
+  repeating-linear-gradient(-45deg,rgba(244,196,209,.28) 0 2px,transparent 2px 26px),
+  radial-gradient(circle at 15% 20%,rgba(255,240,214,.8),transparent 35%),
+  linear-gradient(180deg,#fdf4ee,#f7e3e6);}
+#house .ribbon{
+  position:absolute;left:5%;top:12%;background:linear-gradient(135deg,var(--pink-3),var(--pink-4));
+  color:#fff;font-size:13px;letter-spacing:2px;padding:8px 18px;border-radius:20px 20px 20px 4px;
+  box-shadow:0 4px 12px rgba(232,147,171,.4);
+}
+.house{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(620px,68vh);cursor:pointer;}
+.house .bow{position:absolute;left:6%;top:-34px;width:92px;transform:rotate(-10deg);z-index:5;filter:drop-shadow(0 4px 8px rgba(220,120,150,.35));}
+.house .bow.small{width:52px;}
+.house .chimney{position:absolute;right:12%;top:-66px;width:34px;height:72px;background:repeating-linear-gradient(180deg,var(--pink-3) 0 10px,#ee9db4 10px 20px);border:2px solid #fff;border-radius:4px 4px 0 0;}
+.house .awning{
+  position:relative;height:min(92px,14vh);border-radius:14px 14px 0 0;
+  background:repeating-linear-gradient(90deg,var(--pink-4) 0 26px,#fbd9e2 26px 52px);
+  border:2.5px solid #fff;box-shadow:0 8px 20px rgba(220,130,155,.3);
+}
+.house .awning::after{
+  content:'';position:absolute;left:-2px;right:-2px;bottom:-13px;height:14px;
+  background:radial-gradient(circle at 13px -4px,transparent 12px,var(--pink-4) 13px);
+  background-size:26px 14px;background-repeat:repeat-x;
+  filter:drop-shadow(0 3px 3px rgba(220,130,155,.25));
+}
+.house .awning .brand{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-4deg);
+  font-family:'Parisienne',cursive;font-size:32px;color:#fff;text-shadow:0 2px 4px rgba(200,90,120,.5);white-space:nowrap;
+}
+.house .body{
+  position:relative;height:min(360px,44vh);border:3px solid #fff;border-top:none;
+  background:
+    linear-gradient(rgba(255,255,255,.16) 1px,transparent 1px) 0 0/100% 34px,
+    linear-gradient(90deg,rgba(255,255,255,.16) 1px,transparent 1px) 0 0/56px 100%,
+    linear-gradient(160deg,var(--pink-3),var(--pink-4));
+  border-radius:0 0 12px 12px;display:flex;align-items:center;justify-content:center;gap:13%;
+}
+.window{
+  width:min(96px,9vw);aspect-ratio:96/120;background:linear-gradient(180deg,#fdeef2,#f9dbe3);
+  border:3px solid #fff;border-radius:48px 48px 8px 8px;position:relative;
+  box-shadow:inset 0 0 0 2px rgba(232,147,171,.35);
+}
+.window::before{content:'';position:absolute;left:50%;top:0;bottom:0;width:3px;background:#fff;transform:translateX(-50%);}
+.window .box{position:absolute;left:-10px;right:-10px;bottom:-16px;height:20px;background:#fff;border-radius:6px;box-shadow:0 3px 8px rgba(200,110,135,.3);}
+.window .flowers{position:absolute;left:-8px;right:-8px;bottom:2px;display:flex;justify-content:space-around;font-size:14px;}
+.door{
+  width:min(104px,10vw);height:min(170px,24vh);background:linear-gradient(180deg,#fce4ec,#f6c9d6);
+  border:3px solid #fff;border-radius:52px 52px 6px 6px;position:relative;
+  box-shadow:inset 0 0 0 2px rgba(232,147,171,.35),0 6px 14px rgba(200,110,135,.25);
+  transform-origin:left center;transition:transform .7s ease;
+}
+.door::before{content:'';position:absolute;left:14px;right:14px;top:16px;bottom:14px;border:1.5px solid rgba(255,255,255,.85);border-radius:42px 42px 4px 4px;}
+.door .sign{
+  position:absolute;left:50%;top:56px;transform:translateX(-50%);
+  background:#fff;color:var(--rose);font-family:'Parisienne',cursive;font-size:16px;
+  padding:3px 14px;border-radius:10px;box-shadow:0 2px 6px rgba(200,110,135,.3);white-space:nowrap;
+}
+.door .knob{position:absolute;right:16px;top:104px;width:8px;height:8px;border-radius:50%;background:linear-gradient(135deg,#f2d8a8,#cfa678);}
+.house:hover .door{box-shadow:inset 0 0 0 2px rgba(255,255,255,.9),0 6px 20px rgba(255,190,210,.9);}
+.house.opening .door{transform:perspective(600px) rotateY(72deg);}
+.house.opening{animation:houseIn .8s ease both;}
+@keyframes houseIn{to{opacity:0;transform:translateX(-50%) scale(1.06);}}
+
+/* ================= ROOMS ================= */
+#rooms{background:
+  repeating-linear-gradient(45deg,rgba(244,196,209,.22) 0 2px,transparent 2px 26px),
+  repeating-linear-gradient(-45deg,rgba(244,196,209,.22) 0 2px,transparent 2px 26px),
+  linear-gradient(180deg,#fdf4ee,#f7e3e6);}
+/* 立体娃娃屋 */
+.dh{position:absolute;left:50%;top:53%;transform:translate(-50%,-50%);width:min(880px,90vw);filter:drop-shadow(0 26px 46px rgba(200,110,140,.32));}
+.dh-roof{
+  position:relative;height:min(104px,12vh);
+  background:repeating-linear-gradient(90deg,var(--pink-4) 0 26px,#fbd9e2 26px 52px);
+  border:3px solid #fff;border-radius:20px 20px 0 0;
+}
+.dh-roof::after{
+  content:'';position:absolute;left:-3px;right:-3px;bottom:-14px;height:15px;
+  background:radial-gradient(circle at 13px -4px,transparent 12px,var(--pink-4) 13px);
+  background-size:27px 15px;background-repeat:repeat-x;
+  filter:drop-shadow(0 3px 3px rgba(220,130,155,.3));
+}
+.dh-roof .brand{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-3deg);
+  font-family:'Parisienne',cursive;font-size:34px;color:#fff;text-shadow:0 2px 4px rgba(200,90,120,.5);white-space:nowrap;
+}
+.dh-body{display:flex;align-items:stretch;height:min(430px,46vh);margin-top:2px;}
+.dh-wall{
+  width:46px;flex:none;border:3px solid #fff;border-right:none;border-radius:12px 0 0 12px;
+  background:
+    repeating-linear-gradient(90deg,rgba(255,255,255,.25) 0 2px,transparent 2px 14px),
+    linear-gradient(180deg,#f8cfdb,#f3b9c9);
+  transform-origin:right center;transform:perspective(900px) rotateY(34deg);
+}
+.dh-rooms{
+  flex:1;display:flex;position:relative;border-top:3px solid #fff;border-bottom:3px solid #fff;
+  background:linear-gradient(180deg,#fdeef2,#fbdfe8);
+}
+/* 左侧墙条：窗户 + 小门 */
+.dh-left{
+  width:118px;flex:none;border-right:3px solid #fff;position:relative;
+  background:repeating-linear-gradient(0deg,rgba(255,255,255,.2) 0 2px,transparent 2px 26px),
+             linear-gradient(180deg,#fbe3ea,#f9d7e0);
+}
+.lwin{position:absolute;left:50%;top:10%;transform:translateX(-50%);width:74px;height:92px;
+  background:linear-gradient(180deg,#fdf4f7,#fce4ec);border:3px solid #fff;border-radius:8px;
+  box-shadow:inset 0 0 0 2px rgba(232,147,171,.3);}
+.lwin::before{content:'';position:absolute;left:50%;top:0;bottom:0;width:3px;background:#fff;transform:translateX(-50%);}
+.lwin .box{position:absolute;left:-9px;right:-9px;bottom:-14px;height:18px;background:#fff;border-radius:5px;
+  display:flex;align-items:center;justify-content:center;font-size:10px;letter-spacing:3px;
+  box-shadow:0 3px 8px rgba(200,110,135,.3);}
+.lwin .curt{position:absolute;top:-8px;bottom:-4px;width:20px;
+  background:repeating-linear-gradient(90deg,#fff 0 4px,#f9d7e0 4px 8px);
+  border:2px solid #fff;border-radius:8px 8px 4px 4px;}
+.lwin .curt.l{left:-26px;transform:rotate(-4deg);}
+.lwin .curt.r{right:-26px;transform:rotate(4deg);}
+.ldoor{position:absolute;left:50%;bottom:7%;transform:translateX(-50%);width:64px;height:104px;
+  background:linear-gradient(180deg,#fce4ec,#f6c9d6);border:3px solid #fff;border-radius:32px 32px 5px 5px;
+  box-shadow:inset 0 0 0 2px rgba(232,147,171,.3);}
+.ldoor::before{content:'';position:absolute;left:9px;right:9px;top:12px;bottom:10px;border:1.5px solid rgba(255,255,255,.85);border-radius:26px 26px 4px 4px;}
+.ldoor span{position:absolute;left:50%;top:38px;transform:translateX(-50%);background:#fff;color:var(--rose);
+  font-family:'Parisienne',cursive;font-size:12px;padding:2px 10px;border-radius:8px;box-shadow:0 2px 5px rgba(200,110,135,.3);}
+/* 右侧主空间：一个完整小房间（上下两层） */
+.dh-main{flex:1;position:relative;
+  background:
+    repeating-linear-gradient(45deg,rgba(255,255,255,.25) 0 2px,transparent 2px 22px),
+    repeating-linear-gradient(-45deg,rgba(255,255,255,.25) 0 2px,transparent 2px 22px),
+    linear-gradient(180deg,#fdeef2,#fbdfe8);}
+.dh-main::after{ /* 墙裙 */
+  content:'';position:absolute;left:0;right:0;bottom:0;height:16%;z-index:0;
+  background:linear-gradient(180deg,#fff,#fdf0f4);border-top:2.5px solid #fff;
+}
+.dh-divider{position:absolute;left:0;right:0;top:52%;height:5px;background:#fff;z-index:2;
+  box-shadow:0 3px 0 rgba(232,147,171,.18);}
+/* 热区 */
+.zone{position:absolute;cursor:pointer;transition:.3s;z-index:1;border-radius:10px;}
+.zone:hover{background:radial-gradient(ellipse at center,rgba(255,255,255,.55),transparent 75%);}
+.zone:hover .tag{background:var(--pink-1);transform:translateX(-50%) translateY(-3px);}
+.zone-bed{left:0;top:0;width:60%;height:52%;}
+.zone-stand{left:60%;top:0;right:0;height:52%;}
+.zone-desk{left:0;top:52%;width:56%;height:48%;}
+.zone-shelf{left:56%;top:52%;right:0;height:48%;}
+/* 家具在热区里的落位 */
+.zone .bed{left:30px;bottom:8px;width:290px;height:72px;}
+.zone .pillow{width:38px;height:16px;bottom:30px;}
+.zone .pillow.p2{left:76px;}
+.zone .bed .headboard{height:64px;top:-16px;width:16px;}
+.zone .bed .mattress{height:30px;bottom:8px;}
+.zone .bed .quilt{height:22px;bottom:18px;}
+.zone .bed .footboard{height:44px;top:4px;}
+.zone .nightstand{left:20px;bottom:8px;width:54px;height:48px;}
+.zone .lamp{left:33px;bottom:56px;}
+.zone .desk{left:28px;bottom:8px;width:270px;height:54px;}
+.zone .chair{left:310px;bottom:8px;}
+.zone .bookshelf{left:auto;right:22px;bottom:8px;top:auto;width:84px;height:112px;}
+.zone .plant{left:40px;bottom:8px;}
+.zone .rug{left:50%;bottom:4px;width:62%;}
+.zone .wallart{left:50%;top:8px;transform:translateX(-50%);}
+.zone .cat{left:252px;bottom:80px;font-size:19px;}
+.zone .moon{right:12%;top:12%;}
+.zone .heartframe{left:10%;top:12%;}
+.zone .pinup{left:6%;top:12%;right:auto;}
+.dh-door{
+  width:96px;flex:none;border:3px solid #fff;border-left:none;border-radius:0 16px 16px 0;
+  background:repeating-linear-gradient(90deg,var(--pink-4) 0 15px,#fbd9e2 15px 30px);
+  transform-origin:left center;transform:perspective(900px) rotateY(-38deg);
+  cursor:pointer;position:relative;transition:.3s;
+}
+.dh-door:hover{transform:perspective(900px) rotateY(-30deg);filter:brightness(1.05);}
+.dh-door .pin{ /* 门背贴的小卡片 */
+  position:absolute;background:#fff;border-radius:4px;padding:4px 5px;font-size:12px;
+  box-shadow:0 3px 8px rgba(200,110,135,.35);transform:rotate(-6deg);
+}
+.dh-door .go{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotateY(0deg);color:#fff;font-size:13px;letter-spacing:1px;writing-mode:vertical-rl;text-shadow:0 1px 3px rgba(200,90,120,.55);white-space:nowrap;}
+.dh-base{
+  height:min(34px,4vh);background:linear-gradient(180deg,#f3b9c9,#e893ab);
+  border:3px solid #fff;border-top:none;border-radius:0 0 18px 18px;
+}
+.dh-shadow{height:14px;margin:10px auto 0;width:86%;background:radial-gradient(ellipse at center,rgba(200,110,140,.28),transparent 70%);}
+/* 屋内小装饰 */
+.cat{position:absolute;left:22px;bottom:27%;font-size:20px;filter:saturate(.8);}
+.moon{position:absolute;right:22%;top:13%;font-size:17px;opacity:.9;}
+.heartframe{
+  position:absolute;left:16%;top:11%;width:28px;height:25px;background:#fff;border:2px solid var(--pink-3);
+  border-radius:50% 50% 50% 50%/60% 60% 40% 40%;display:flex;align-items:center;justify-content:center;
+  color:var(--pink-4);font-size:12px;transform:rotate(-6deg);box-shadow:0 3px 8px rgba(200,110,135,.3);
+}
+.pinup{
+  position:absolute;right:15%;top:11%;width:32px;height:24px;background:#fff;border:1.5px solid var(--pink-3);
+  border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:11px;
+  transform:rotate(4deg);box-shadow:0 3px 8px rgba(200,110,135,.3);
+}
+.bed{position:absolute;left:12px;right:12px;bottom:12px;height:58px;}
+.bed .headboard{position:absolute;left:0;top:-14px;width:14px;height:52px;background:#fff;border-radius:6px 6px 0 0;border:2px solid var(--pink-3);}
+.bed .footboard{position:absolute;right:0;top:2px;width:12px;height:36px;background:#fff;border-radius:4px;border:2px solid var(--pink-3);}
+.bed .mattress{position:absolute;left:12px;right:10px;bottom:6px;height:26px;background:linear-gradient(180deg,#fff,#fde4eb);border:2px solid var(--pink-3);border-radius:8px;}
+.bed .quilt{position:absolute;left:12px;right:10px;bottom:14px;height:18px;background:repeating-linear-gradient(90deg,var(--pink-2) 0 8px,#f6bccd 8px 16px);border-radius:0 10px 10px 0;opacity:.95;}
+.bed .pillow{position:absolute;left:18px;bottom:24px;width:30px;height:14px;background:#fff;border:2px solid var(--pink-3);border-radius:6px;}
+.nightstand{position:absolute;right:20px;bottom:12px;width:46px;height:42px;background:linear-gradient(180deg,#fff,#fce4ec);border:2px solid var(--pink-3);border-radius:6px;}
+.nightstand::before,.nightstand::after{content:'';position:absolute;left:8px;right:8px;height:1.5px;background:rgba(232,147,171,.6);}
+.nightstand::before{top:13px}.nightstand::after{top:26px}
+.nightstand .knobs i{position:absolute;width:4px;height:4px;background:var(--gold);border-radius:50%;left:50%;transform:translateX(-50%);}
+.nightstand .knobs i:nth-child(1){top:8px}.nightstand .knobs i:nth-child(2){top:21px}
+.lamp{position:absolute;right:30px;bottom:54px;width:26px;height:26px;}
+.lamp .shade{width:26px;height:14px;background:var(--pink-2);border:2px solid var(--pink-3);border-radius:4px 4px 2px 2px;}
+.lamp .stick{width:2.5px;height:12px;background:var(--gold);margin:0 auto;}
+.desk{position:absolute;left:14px;right:14px;bottom:12px;height:46px;background:linear-gradient(180deg,#fff,#fde4eb);border:2px solid var(--pink-3);border-radius:8px;}
+.desk::before{content:'';position:absolute;left:10px;top:8px;width:38px;height:24px;background:#ece7e2;border:1.5px solid var(--pink-3);border-radius:3px;}
+.desk::after{content:'';position:absolute;right:10px;top:6px;bottom:-6px;width:8px;background:var(--pink-2);border:1.5px solid var(--pink-3);border-radius:3px;}
+.chair{position:absolute;right:-24px;bottom:12px;width:16px;height:36px;border:2px solid var(--pink-3);border-radius:4px;background:#fff;}
+.bookshelf{position:absolute;left:14px;bottom:12px;top:12px;width:66px;background:linear-gradient(180deg,#fff,#fce4ec);border:2px solid var(--pink-3);border-radius:6px;padding:5px 6px;display:flex;flex-direction:column;gap:4px;}
+.bookshelf .shelfrow{flex:1;display:flex;align-items:flex-end;gap:2px;border-bottom:1.5px solid rgba(232,147,171,.5);padding-bottom:1px;}
+.bookshelf .bk{width:6px;border-radius:1.5px 1.5px 0 0;}
+.plant{position:absolute;right:18px;bottom:12px;width:30px;height:44px;}
+.plant .leaf{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);width:4px;height:20px;background:#b7d4b0;}
+.plant .leaf::before,.plant .leaf::after{content:'';position:absolute;bottom:8px;width:14px;height:8px;background:#c4dfbd;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;}
+.plant .leaf::before{left:-13px;transform:rotate(-30deg)}
+.plant .leaf::after{right:-13px;transform:rotate(30deg)}
+.plant .pot{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:22px;height:13px;background:var(--pink-2);border:2px solid var(--pink-3);border-radius:3px 3px 6px 6px;}
+.wallart{position:absolute;left:14px;top:10px;display:flex;gap:7px;}
+.wallart i{width:22px;height:16px;background:#fff;border:1.5px solid var(--pink-3);border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:9px;font-style:normal;}
+.rug{position:absolute;left:50%;bottom:4px;transform:translateX(-50%);width:70%;height:8px;background:repeating-linear-gradient(90deg,var(--pink-2) 0 8px,#fff 8px 12px);border-radius:999px;opacity:.8;}
+.tag{
+  position:absolute;left:50%;top:8px;transform:translateX(-50%);z-index:30;
+  background:#fff;border:1.5px solid var(--pink-3);color:var(--rose);
+  font-size:12px;letter-spacing:1px;padding:5px 14px;border-radius:999px;white-space:nowrap;
+  box-shadow:0 4px 12px rgba(232,147,171,.35);display:flex;align-items:center;gap:6px;transition:.3s;
+}
+.droom:hover .tag{background:var(--pink-1);transform:translateX(-50%) translateY(-3px);}
+.zone:hover .tag{background:var(--pink-1);transform:translateX(-50%) translateY(-3px);}
+.tag b{font-weight:600;}
+.tag::after{content:'';position:absolute;left:50%;bottom:-5px;transform:translateX(-50%) rotate(45deg);width:8px;height:8px;background:#fff;border-right:1.5px solid var(--pink-3);border-bottom:1.5px solid var(--pink-3);}
+/* 返回小房子按钮（除房子页外每页显示） */
+#homeBtn{
+  position:fixed;right:26px;bottom:26px;z-index:120;display:none;align-items:center;gap:8px;
+  background:rgba(255,255,255,.95);border:1.5px solid var(--pink-3);color:var(--rose);
+  border-radius:999px;padding:10px 20px;font-size:12.5px;letter-spacing:1.5px;
+  box-shadow:0 6px 16px rgba(232,147,171,.35);cursor:pointer;transition:.3s;font-family:'Noto Serif SC',serif;
+}
+#homeBtn:hover{transform:translateY(-3px);box-shadow:0 10px 22px rgba(232,147,171,.5);}
+#homeBtn .h{font-size:15px;}
+
+/* ================= WORKS / CONTACT shared envelope ================= */
+.env-page{background:
+  radial-gradient(circle at 0% 0%,rgba(247,205,216,.5),transparent 30%),
+  radial-gradient(circle at 100% 0%,rgba(247,205,216,.5),transparent 30%),
+  radial-gradient(circle at 0% 100%,rgba(247,205,216,.45),transparent 30%),
+  radial-gradient(circle at 100% 100%,rgba(247,205,216,.45),transparent 30%),
+  linear-gradient(180deg,#fdf9f3,#f9efe8);}
+.swan{position:absolute;z-index:7;pointer-events:none;}
+
+/* works —— 蕾丝包裹感 */
+#works .env{position:absolute;left:50%;top:54%;transform:translate(-50%,-50%);width:min(640px,76vw);aspect-ratio:640/372;}
+#works .env-body{position:absolute;inset:0;background:linear-gradient(180deg,#fffefb,#faf3ea);border-radius:8px;box-shadow:0 18px 44px rgba(190,130,110,.22);border:1px solid #f3e2d5;}
+#works .flap-svg{position:absolute;left:0;top:-1px;width:100%;height:46%;z-index:3;}
+#works .lace-sheet{position:absolute;left:50%;top:3%;transform:translateX(-50%);width:66%;height:auto;z-index:4;}
+#works .frames{position:absolute;left:50%;top:24%;transform:translateX(-50%);display:flex;gap:24px;z-index:5;}
+#works .ph{
+  width:min(140px,13vw);aspect-ratio:128/152;background:linear-gradient(180deg,#fff,#fdf4f7);
+  border:1px solid #edd7c8;border-radius:4px;box-shadow:0 8px 20px rgba(190,130,110,.18);
+  position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+  color:#c3a99d;font-size:12px;letter-spacing:2px;cursor:pointer;
+  transition:transform .35s cubic-bezier(.34,1.56,.64,1),box-shadow .35s;padding-top:6px;
+  transform-origin:center bottom;
+}
+#works .ph:hover{transform:translateY(-8px) scale(1.09) rotate(-1.2deg);box-shadow:0 18px 34px rgba(190,130,110,.32);z-index:9;}
+#works .ph::before{content:'';position:absolute;inset:7px;border:1.5px dashed rgba(201,140,120,.4);border-radius:3px;pointer-events:none;}
+#works .ph .mini-cam{width:24px;height:18px;border:2px solid #cdb2a4;border-radius:4px;position:relative;}
+#works .ph .mini-cam::after{content:'';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:8px;height:8px;border:2px solid #cdb2a4;border-radius:50%;}
+#works .pearl-dot{position:absolute;width:7px;height:7px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#eed9c4 60%,#d3b592);}
+/* 信封前袋 —— 盖住相框下半，包裹感 */
+#works .env-front{
+  position:absolute;left:-1px;right:-1px;bottom:-1px;height:47%;z-index:6;
+  background:linear-gradient(180deg,#fffefb,#faf3ea);
+  border:1px solid #f3e2d5;border-top:none;border-radius:0 0 8px 8px;
+  box-shadow:0 -8px 18px rgba(190,130,110,.12);
+}
+#works .env-front::before{ /* 袋口珍珠蕾丝边 */
+  content:'';position:absolute;left:6px;right:6px;top:-5px;height:10px;
+  background:radial-gradient(circle at 5px 5px,#fff 2.6px,rgba(240,215,200,.9) 3px,transparent 3.6px) 0 0/12px 10px repeat-x;
+  filter:drop-shadow(0 1px 1px rgba(190,130,110,.25));
+}
+#works .env-front::after{ /* 袋口虚线缝边 */
+  content:'';position:absolute;left:10px;right:10px;top:8px;height:0;
+  border-top:1.5px dashed rgba(232,147,171,.45);
+}
+#works .env-script{position:absolute;left:0;right:0;top:56%;text-align:center;z-index:7;}
+#works .env-script .t{font-family:'Parisienne',cursive;font-size:44px;color:var(--rose);text-shadow:0 1px 0 #fff;}
+#works .env-script .z{font-size:13px;letter-spacing:6px;color:var(--rose-2);margin-top:2px;}
+#works .chips{position:absolute;left:0;right:0;top:84%;display:flex;justify-content:center;gap:14px;z-index:7;flex-wrap:wrap;}
+#works .chips span{font-size:12px;letter-spacing:2px;color:var(--rose-2);background:#fff;border:1px solid #f0d9cd;padding:5px 15px;border-radius:999px;cursor:pointer;transition:.25s;}
+#works .chips span:hover{color:var(--rose);}
+#works .chips span.on{background:var(--pink-2);border-color:var(--pink-3);color:var(--rose);}
+#works .stamp{position:absolute;right:9%;bottom:16%;width:64px;height:78px;background:#fff;border:1px solid #e8d5c4;box-shadow:0 4px 12px rgba(190,130,110,.2);padding:5px;transform:rotate(6deg);z-index:7;}
+#works .stamp>div{width:100%;height:100%;background:linear-gradient(160deg,#fdeef2,#f9d7e0);display:flex;align-items:center;justify-content:center;font-size:20px;}
+
+/* lightbox */
+#lightbox{position:fixed;inset:0;background:rgba(90,50,45,.45);backdrop-filter:blur(4px);z-index:200;display:none;align-items:center;justify-content:center;}
+#lightbox.show{display:flex;animation:fadeIn .35s ease both;}
+#lightbox .box{
+  width:min(480px,86vw);background:linear-gradient(180deg,#fffefb,#fdf4f7);border-radius:14px;
+  box-shadow:0 24px 60px rgba(80,40,35,.4);padding:40px 34px;text-align:center;position:relative;
+}
+#lightbox .box::before{content:'';position:absolute;inset:9px;border:1.5px dashed rgba(232,147,171,.5);border-radius:9px;pointer-events:none;}
+#lightbox .art{width:120px;height:120px;margin:0 auto 18px;background:linear-gradient(160deg,#fdeef2,#f9dbe3);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:44px;}
+#lightbox h3{font-family:'Parisienne',cursive;font-size:30px;color:var(--rose);font-weight:400;}
+#lightbox p{font-size:13px;color:var(--rose-2);margin-top:8px;letter-spacing:1px;line-height:1.9;}
+#lightbox .x{position:absolute;right:14px;top:10px;font-size:20px;color:var(--rose-2);cursor:pointer;z-index:2;}
+
+/* ================= diary & edu papers ================= */
+.paper-page{background:
+  radial-gradient(ellipse 70% 60% at 50% -10%,rgba(249,215,224,.5),transparent 60%),
+  linear-gradient(180deg,#fdf9f3,#f7ece4);}
+.paper{
+  position:absolute;left:50%;top:55%;transform:translate(-50%,-50%);width:min(620px,76vw);
+  background:linear-gradient(180deg,#fffefb,#fbf5ec);border-radius:10px;
+  box-shadow:0 18px 44px rgba(190,130,110,.2);border:1px solid #f3e2d5;padding:34px 50px 28px;
+}
+.paper::before{content:'';position:absolute;inset:9px;border:1.5px dashed rgba(201,140,120,.35);border-radius:7px;pointer-events:none;}
+.paper .head{text-align:center;margin-bottom:16px;position:relative;z-index:1;}
+.paper .head .t{font-family:'Parisienne',cursive;font-size:38px;color:var(--rose);}
+.paper .head .z{font-size:12.5px;letter-spacing:6px;color:var(--rose-2);}
+.paper .seal{
+  position:absolute;right:30px;top:24px;width:46px;height:46px;border-radius:50%;z-index:2;
+  background:radial-gradient(circle at 35% 30%,#f3b9c9,#e08aa4);color:#fff;font-size:17px;
+  display:flex;align-items:center;justify-content:center;box-shadow:0 4px 10px rgba(220,120,150,.4);
+}
+.tl{position:relative;margin-left:10px;}
+.tl::before{content:'';position:absolute;left:6px;top:6px;bottom:6px;width:0;border-left:1.5px dashed rgba(232,147,171,.6);}
+.tl .item{position:relative;padding:0 0 20px 30px;}
+.tl .item .dot{
+  position:absolute;left:0;top:2px;width:14px;height:14px;border-radius:50%;
+  background:#fff;border:2px solid var(--pink-3);display:flex;align-items:center;justify-content:center;
+}
+.tl .item .dot::after{content:'';width:5px;height:5px;border-radius:50%;background:var(--pink-4);}
+.tl .item h4{font-size:14.5px;color:var(--rose);letter-spacing:1px;font-weight:600;}
+.tl .item h4 span{font-weight:400;font-size:11.5px;color:#bd9a8e;margin-left:10px;letter-spacing:.5px;}
+.tl .item p{font-size:12.5px;color:#a98a7e;line-height:1.9;margin-top:4px;letter-spacing:.4px;}
+
+/* ================= CONTACT ================= */
+#contact .dear{position:absolute;left:0;right:0;top:13%;text-align:center;z-index:6;}
+#contact .dear .t{font-family:'Parisienne',cursive;font-size:clamp(50px,5.5vw,62px);color:var(--rose);text-shadow:0 2px 0 #fff;}
+#contact .dear .z{font-size:13px;letter-spacing:6px;color:var(--rose-2);margin-top:2px;}
+#contact .env{position:absolute;left:50%;top:56%;transform:translate(-50%,-50%);width:min(820px,92vw);aspect-ratio:600/345;z-index:2;}
+#contact .env-body{position:absolute;inset:0;background:linear-gradient(180deg,#fffefb,#faf3ea);border-radius:8px;box-shadow:0 18px 44px rgba(190,130,110,.22);border:1px solid #f3e2d5;}
+#contact .flap-svg{position:absolute;left:0;top:-1px;width:100%;height:47%;z-index:3;}
+#contact .doily{position:absolute;left:50%;top:7%;transform:translateX(-50%);width:54%;aspect-ratio:1;z-index:4;}
+#contact .inside{position:absolute;left:50%;top:33%;transform:translateX(-50%);display:flex;gap:32px;align-items:center;z-index:5;}
+#contact .avatar-lace{width:196px;height:218px;background:#fff;border-radius:4px;padding:9px;position:relative;box-shadow:0 10px 24px rgba(190,130,110,.2);flex:none;}
+#contact .avatar-lace::before{content:'';position:absolute;inset:4px;border:1.5px dotted #e5a8bc;border-radius:4px;pointer-events:none;z-index:2;}
+#contact .avatar-lace .ph-in{width:100%;height:100%;background:#ece7e2;border-radius:3px;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;color:#b7a79e;font-size:12px;letter-spacing:2px;}
+#contact .avatar-lace .ph-in img{width:100%;height:100%;object-fit:cover;display:none;}
+#contact .avatar-lace .cam{width:28px;height:22px;border:2px solid #c3b0a5;border-radius:5px;position:relative;}
+#contact .avatar-lace .cam::after{content:'';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:9px;height:9px;border:2px solid #c3b0a5;border-radius:50%;}
+#contact .lace-card{
+  padding:8px;border-radius:10px;
+  background:radial-gradient(circle,#f3c3d0 2.2px,transparent 3px) 0 0/11px 11px,#fffdfb;
+  box-shadow:0 10px 24px rgba(190,130,110,.18);
+}
+#contact .card{width:min(380px,40vw);background:linear-gradient(180deg,#fff,#fdf8f4);border:1px solid #f3e2d5;border-radius:6px;padding:10px 20px;}
+#contact .row{display:flex;align-items:center;gap:12px;padding:12px 2px;border-bottom:1px dashed rgba(232,147,171,.35);font-size:14px;color:var(--ink);letter-spacing:.5px;}
+#contact .row:last-child{border-bottom:none;}
+#contact .row .ic{width:28px;height:28px;border-radius:50%;background:var(--pink-1);border:1px solid var(--pink-2);display:flex;align-items:center;justify-content:center;font-size:12px;flex:none;}
+#contact .row b{color:var(--rose);width:76px;font-weight:600;}
+#contact .row span{color:#b39489;font-family:'Cormorant Garamond',serif;font-size:16px;}
+#contact .pearl-dot{position:absolute;width:8px;height:8px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#eed9c4 60%,#d3b592);z-index:6;box-shadow:0 1px 3px rgba(160,120,90,.3);}
+#contact .stamp{position:absolute;right:10%;bottom:20%;width:64px;height:78px;background:#fff;border:1px solid #e8d5c4;box-shadow:0 4px 12px rgba(190,130,110,.2);padding:5px;transform:rotate(6deg);z-index:6;}
+#contact .stamp>div{width:100%;height:100%;background:linear-gradient(160deg,#fdeef2,#f9d7e0);display:flex;align-items:center;justify-content:center;font-size:20px;}
+
+
+/* ===== 分类作品详情页 ===== */
+.detail{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:70px 4vw 46px;}
+.d-head{text-align:center;}
+.d-head .t{font-family:'Parisienne',cursive;font-size:clamp(42px,5vw,58px);color:var(--rose);text-shadow:0 2px 0 #fff;}
+.d-head .z{font-size:13px;letter-spacing:6px;color:var(--rose-2);}
+.d-grid{display:flex;flex-wrap:wrap;gap:22px;justify-content:center;max-height:60vh;overflow:auto;padding:8px;}
+.wcard{width:228px;background:linear-gradient(180deg,#fff,#fdf4f7);border:1px solid #f0d9cd;border-radius:10px;box-shadow:0 10px 26px rgba(190,130,110,.18);overflow:hidden;transition:transform .35s cubic-bezier(.34,1.56,.64,1),box-shadow .35s;position:relative;}
+.wcard:hover{transform:translateY(-7px) scale(1.03);box-shadow:0 18px 38px rgba(190,130,110,.3);}
+.wcard .btop{height:22px;background:#f6ebe6;display:flex;gap:5px;align-items:center;padding:0 10px;}
+.wcard .btop i{width:7px;height:7px;border-radius:50%;background:var(--pink-3);}
+.wcard .shot{height:118px;background:linear-gradient(160deg,#fdeef2,#f9dbe3);display:flex;align-items:center;justify-content:center;font-size:40px;}
+.wcard h4{font-size:14px;color:var(--rose);padding:10px 14px 2px;letter-spacing:1px;font-weight:600;}
+.wcard p{font-size:11.5px;color:#a98a7e;line-height:1.8;padding:0 14px 8px;}
+.wcard .ptags{display:flex;gap:6px;padding:0 14px 12px;flex-wrap:wrap;}
+.wcard .ptags span{font-size:10px;color:var(--rose-2);border:1px solid #f0d9cd;border-radius:999px;padding:2px 9px;background:#fff;}
+.pcard{width:176px;background:#fff;padding:10px 10px 12px;border-radius:4px;box-shadow:0 10px 24px rgba(190,130,110,.22);transform:rotate(var(--rot,0deg));transition:transform .35s;position:relative;}
+.pcard:hover{transform:rotate(0deg) translateY(-8px) scale(1.06);}
+.pcard .shot{height:148px;background:linear-gradient(160deg,#fdeef2,#f3c9d8);display:flex;align-items:center;justify-content:center;font-size:44px;border:1px solid #f6e3ea;}
+.pcard p{font-size:12px;color:var(--rose-2);text-align:center;padding-top:9px;letter-spacing:1px;}
+.pcard::before{content:'';position:absolute;left:50%;top:-8px;transform:translateX(-50%) rotate(-2deg);width:56px;height:16px;background:rgba(246,205,216,.85);border:1px solid rgba(255,255,255,.7);border-radius:2px;}
+.back-chip{display:inline-flex;align-items:center;background:#fff;border:1.5px solid var(--pink-3);color:var(--rose);border-radius:999px;padding:10px 26px;font-size:13px;letter-spacing:2px;box-shadow:0 5px 14px rgba(232,147,171,.3);cursor:pointer;text-decoration:none;transition:.3s;font-family:'Noto Serif SC',serif;}
+.back-chip:hover{transform:translateY(-3px);box-shadow:0 9px 20px rgba(232,147,171,.45);}
+
+/* ===== 全站神圣感立体背景 + 蝴蝶 ===== */
+.bg-sacred{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0;}
+.bg-sacred .beam{position:absolute;left:50%;top:-14%;transform:translateX(-50%);width:76%;height:72%;
+  background:radial-gradient(ellipse at center top,rgba(255,255,255,.6),rgba(255,240,244,.22) 45%,transparent 70%);}
+.bg-sacred .bloom{position:absolute;border-radius:50%;filter:blur(34px);opacity:.55;}
+.bg-sacred .arches{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:min(1100px,100%);opacity:.55;filter:blur(.4px);}
+.btf{position:absolute;opacity:.55;animation:btfFloat 8s ease-in-out infinite;}
+.btf svg{display:block;}
+@keyframes btfFloat{0%,100%{transform:translate(0,0) rotate(-8deg);}50%{transform:translate(16px,-22px) rotate(10deg);}}
+.btf.b2{animation-duration:10.5s;animation-delay:1.3s;}
+.btf.b3{animation-duration:12.5s;animation-delay:2.6s;}
+.deco-heart{position:absolute;color:var(--pink-4);opacity:.55;animation:tw 4s ease-in-out infinite;pointer-events:none;text-shadow:0 1px 0 #fff;}
+
+
+/* ===== 网站全屏预览 ===== */
+#siteViewer{position:fixed;inset:0;z-index:300;background:#0b0b12;display:none;flex-direction:column;}
+#siteViewer.show{display:flex;}
+#siteViewer .bar{height:46px;flex:none;background:#171219;color:#e8dcc9;display:flex;align-items:center;justify-content:space-between;padding:0 20px;font-size:13px;letter-spacing:1px;}
+#siteViewer .bar .x{cursor:pointer;color:#f0b9cc;}
+#siteViewer .bar .newtab{cursor:pointer;color:#e8dcc9;opacity:.85;border:1px solid rgba(230,220,201,.35);border-radius:999px;padding:3px 12px;font-size:12px;}
+#siteViewer .bar .newtab:hover{opacity:1;background:rgba(230,220,201,.12);}
+#siteViewer .sv-loading{position:absolute;inset:46px 0 0 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#0b0b12;z-index:2;}
+#siteViewer .sv-loading .ring{width:44px;height:44px;border-radius:50%;border:3px solid rgba(240,185,204,.25);border-top-color:#f0b9cc;animation:svSpin 1s linear infinite;}
+@keyframes svSpin{to{transform:rotate(360deg)}}
+#siteViewer .sv-loading p{color:#cbb9a8;font-size:13px;letter-spacing:1px;}
+#siteViewer .sv-loading .hint{color:#f0b9cc;}
+#siteViewer .sv-loading .hint a{color:#fff;}
+#siteViewer .bar .x:hover{text-shadow:0 0 8px rgba(240,185,204,.8);}
+#siteViewer iframe{flex:1;width:100%;border:none;background:#fff;}
+/* 照片拍立得里的真图 */
+.pcard{cursor:pointer;}
+.pcard .shot{overflow:hidden;}
+.pcard .shot img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(1) contrast(1.02);}
+.pcard:hover .shot img{filter:grayscale(0) contrast(1);}
+#lightbox .art{overflow:hidden;}
+#lightbox .art img{width:100%;height:100%;object-fit:cover;border-radius:10px;}
+.d-sub{font-size:12px;color:#bd9a8e;letter-spacing:3px;margin-top:-10px;}
+/* ===== 自我介绍页 ===== */
+.paper.about{width:min(880px,88vw);padding:36px 44px 30px;}
+.ab-grid{display:flex;gap:36px;align-items:center;position:relative;z-index:1;}
+.ab-photo{flex:none;text-align:center;}
+.ab-ring{width:172px;height:172px;border-radius:50%;padding:8px;
+  background:radial-gradient(circle,#f3c3d0 2.2px,transparent 3px) 0 0/11px 11px,#fffdfb;
+  box-shadow:0 12px 28px rgba(190,130,110,.25);}
+.ab-ring img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;}
+.ab-name{margin-top:12px;font-size:14px;color:var(--rose);letter-spacing:2px;}
+.ab-text{flex:1;}
+.ab-text .t{font-family:'Parisienne',cursive;font-size:36px;color:var(--rose);}
+.ab-text .z{font-size:12px;letter-spacing:5px;color:var(--rose-2);}
+.ab-text p{font-size:13.5px;line-height:2.05;color:#8d6d60;letter-spacing:.5px;}
+.ab-chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;}
+.ab-chips span{display:inline-flex;align-items:center;background:#fff;border:1px solid #f0d9cd;border-radius:999px;padding:6px 14px;font-size:12px;color:var(--rose-2);}
+.ab-chips i{font-style:normal;}
+@media (max-width:860px){.ab-grid{flex-direction:column;text-align:center;}.ab-text .head{text-align:center !important;}}
+
+/* 作品集封面 */
+#works .ph{overflow:hidden;}
+#works .ph .cover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:3px;transition:transform .6s cubic-bezier(.2,.8,.2,1);z-index:1;}
+#works .ph:hover .cover{transform:scale(1.08);}
+#works .ph .lbl{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);z-index:3;
+  background:rgba(255,255,255,.9);color:var(--rose);border-radius:999px;padding:4px 14px;
+  font-size:12px;letter-spacing:2px;white-space:nowrap;box-shadow:0 3px 10px rgba(190,130,110,.3);}
+#works .ph .mini-cam{z-index:2;}
+/* 自我介绍段落 */
+.ab-text p{font-size:13px;line-height:1.95;color:#8d6d60;letter-spacing:.4px;margin-bottom:8px;}
+.ab-text p b{color:var(--rose);font-weight:600;}
+@media (max-width:760px){
+  #topnav{gap:14px;}
+  #topnav a em{display:none;}
+  #contact .inside{flex-direction:column;gap:16px;}
+  #contact .card{width:78vw;}
+  .dh-body{height:auto;}
+  .dh-wall,.dh-door{display:none;}
+  .dh-left{display:none;}
+  .dh-body{height:auto;flex-direction:column;}
+  .zone{position:static;height:150px;}
+  .zone .bed,.zone .desk{width:60vw;}
+  .dh-divider{display:none;}
+}
+</style>
+</head>
+<body>
+
+<nav id="topnav">
+  <div class="logo" onclick="go('home')">Grace</div>
+  <a data-nav="home" class="on" onclick="go('home')">HOME<em data-zh="首页" data-en="Home"></em></a>
+  <a data-nav="rooms" onclick="go('rooms')">ABOUT<em data-zh="关于我" data-en="About"></em></a>
+  <a data-nav="works" onclick="go('works')">WORKS<em data-zh="作品集" data-en="Works"></em></a>
+  <a data-nav="diary" onclick="go('diary')">DIARY<em data-zh="实习" data-en="Intern"></em></a>
+  <a data-nav="edu" onclick="go('edu')">EDU<em data-zh="教育" data-en="Edu"></em></a>
+  <a data-nav="contact" onclick="go('contact')">CONTACT<em data-zh="联系" data-en="Contact"></em></a>
+  <div id="langBtn" onclick="toggleLang()"><span class="globe">🌐</span><span id="langLabel">EN / 英</span></div>
+</nav>
+
+<!-- ============ 1 HOME ============ -->
+<section class="screen active" id="home">
+  <div class="curtain l"></div><div class="curtain r"></div>
+  <span class="spark" style="left:14%;top:22%">✦</span>
+  <span class="spark" style="left:20%;top:70%;animation-delay:.8s">✧</span>
+  <span class="spark" style="right:15%;top:28%;animation-delay:1.4s">✦</span>
+  <span class="spark" style="right:22%;top:64%;animation-delay:.4s">✧</span>
+  <div class="pearl" style="left:16%;top:74%;width:10px;height:10px"></div>
+  <div class="pearl" style="right:17%;top:70%;width:9px;height:9px"></div>
+  <div class="center">
+    <div class="heart-wrap">
+      <svg viewBox="0 0 300 280">
+        <defs>
+          <path id="hp" d="M150 250 C 60 190, 20 130, 30 85 C 38 45, 80 25, 115 42 C 132 50, 144 62, 150 76 C 156 62, 168 50, 185 42 C 220 25, 262 45, 270 85 C 280 130, 240 190, 150 250 Z"/>
+          <clipPath id="hclip"><use href="#hp"/></clipPath>
+        </defs>
+        <use href="#hp" fill="#ffffff" stroke="#f3b9c9" stroke-width="7"/>
+        <use href="#hp" fill="none" stroke="#f9d7e0" stroke-width="16" stroke-dasharray="1 14" stroke-linecap="round" opacity=".9"/>
+        <use href="#hp" fill="none" stroke="#cfa678" stroke-width="1.5" stroke-dasharray="6 6" opacity=".55"/>
+        <g transform="translate(150,30)">
+          <path d="M0 6 C -10 -8 -34 -10 -38 2 C -42 14 -18 16 0 6 Z" fill="#f6c3d2" stroke="#fff" stroke-width="2.5"/>
+          <path d="M0 6 C 10 -8 34 -10 38 2 C 42 14 18 16 0 6 Z" fill="#f6c3d2" stroke="#fff" stroke-width="2.5"/>
+          <circle cx="0" cy="6" r="6" fill="#e893ab" stroke="#fff" stroke-width="2"/>
+          <path d="M-2 12 L -8 34 M2 12 L 8 34 M0 12 L 0 36" stroke="#f6c3d2" stroke-width="3" stroke-linecap="round"/>
+        </g>
+        <g clip-path="url(#hclip)">
+          <rect x="20" y="20" width="260" height="240" fill="#f3e3e8"/>
+          <text x="150" y="152" text-anchor="middle" font-size="14" fill="#c3a99d" letter-spacing="3">我的照片 / Photo</text>
+          <image href="me-home.jpg" x="0" y="-6" width="300" height="292" preserveAspectRatio="xMidYMid slice"/>
+          <use href="#hp" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="3"/>
+        </g>
+      </svg>
+    </div>
+    <div class="script">Dripping Honey</div>
+    <div class="zh-sub" data-zh="我 的 个 人 小 站" data-en="M Y   L I T T L E   W O R L D"></div>
+    <a class="enter-btn" onclick="go('house')"><span data-zh="敲 门 进 入 我 的 小 房 子" data-en="Knock knock, enter my little house"></span> <span class="arr">🏠 ⟶</span></a>
+  </div>
+</section>
+
+<!-- ============ 1b ABOUT 自我介绍 ============ -->
+<section class="screen paper-page" id="about">
+  <span class="spark" style="left:8%;top:16%">✦</span>
+  <span class="spark" style="right:10%;bottom:20%;animation-delay:.8s">✧</span>
+  <div class="paper about">
+    <div class="seal">🌷</div>
+    <div class="ab-grid">
+      <div class="ab-photo">
+        <div class="ab-ring"><img src="me.jpg" alt="Grace"></div>
+        <div class="ab-name" data-zh="叶紫渊 · Grace" data-en="Ye Ziyuan · Grace"></div>
+      </div>
+      <div class="ab-text">
+        <div class="head" style="text-align:left;margin-bottom:10px;"><div class="t">Hello, I am Grace</div><div class="z" data-zh="你 好 ， 我 是 叶 紫 渊" data-en="N I C E   T O   M E E T   Y O U"></div></div>
+        <p data-zh="我是叶紫渊（Grace），摄影专业出身，目前在香港岭南大学就读「艺术科技与商业」硕士。作为一名习惯用镜头表达的视觉创作者，我始终对不同的影像叙事保持着探索欲。" data-en="I'm Ye Ziyuan (Grace), a photography major now pursuing a master's in Arts Technology and Business at Lingnan University, Hong Kong. As a visual creator who speaks through the lens, I'm always exploring new forms of visual storytelling."></p>
+        <p><b data-zh="实战经历：" data-en="Experience: "></b><span data-zh="曾于新华网参与新闻现场拍摄，在传媒公司负责视觉后期与内容产出；具备团队统筹能力，曾作为校舞蹈社负责人带领 30 余人完成大型演出。" data-en="Shot news scenes at XinhuaNet; handled visual post-production and content output at a culture & media company; led our 30-member campus dance club through major performances as team leader."></span></p>
+        <p><b data-zh="创作与偏好：" data-en="Creations & Interests: "></b><span data-zh="一个不设限的视觉探索者。摄影题材上，我不只痴迷于老街巷的市井烟火，也热衷于尝试各种不同的拍摄语境。除了影像创作，我也热衷于策划展览项目，并持续关注艺术产权法领域，同时乐于探索前端技术，将创意转化为可交互的网页。我的个人作品集随时欢迎您的浏览。" data-en="An unbounded visual explorer. Beyond the street life of old alleys, I love experimenting with different photographic contexts. I also curate exhibitions, follow art & IP law, and explore front-end development — turning creative ideas into interactive websites. My portfolio is always open for browsing."></span></p>
+        <div class="ab-chips">
+          <span>📷&nbsp;<i data-zh="摄影专业本科" data-en="B.A. Photography"></i></span>
+          <span>🎓&nbsp;<i data-zh="艺术科技与商业（硕士在读）" data-en="Arts Tech & Business"></i></span>
+          <span>💼&nbsp;<i data-zh="新华网 & 思为道实习" data-en="XinhuaNet & SWD intern"></i></span>
+          <span>💃&nbsp;<i data-zh="舞蹈社负责人" data-en="Dance club leader"></i></span>
+          <span>🎨&nbsp;<i>Photoshop</i></span>
+          <span>🗣&nbsp;<i>IELTS 6.0</i></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2 HOUSE ============ -->
+<section class="screen" id="house">
+  <span class="spark" style="left:8%;top:16%">✦</span>
+  <span class="spark" style="left:13%;top:60%;font-size:12px;animation-delay:.9s">✦</span>
+  <span class="spark" style="right:9%;top:20%;animation-delay:1.5s">★</span>
+  <span class="spark" style="right:15%;top:58%;font-size:12px;animation-delay:.5s">✦</span>
+  <span class="deco-heart" style="left:16%;top:34%">♡</span>
+  <span class="deco-heart" style="right:18%;top:40%;font-size:15px">♡</span>
+  <span class="deco-heart" style="left:24%;bottom:30%;font-size:14px">♡</span>
+  <div class="ribbon">Grace · Portfolio</div>
+  <div class="house" id="theHouse" onclick="openHouse()">
+    <div class="chimney"></div>
+    <div class="bow"><svg viewBox="0 0 100 74" width="100%" height="100%"><g stroke="#fff" stroke-width="3.5" fill="#f3a9c0"><path d="M50 34 C 32 10, 8 12, 11 30 C 13 44, 36 43, 50 34 Z"/><path d="M50 34 C 68 10, 92 12, 89 30 C 87 44, 64 43, 50 34 Z"/><path d="M48 38 C 40 52, 34 62, 29 70 L 46 61 Z"/><path d="M52 38 C 60 52, 66 62, 71 70 L 54 61 Z"/><circle cx="50" cy="34" r="8.5" fill="#e893ab"/></g></svg></div>
+    <div class="bow small" style="left:9%;top:auto;bottom:20%;transform:rotate(-8deg)"><svg viewBox="0 0 100 74" width="100%" height="100%"><g stroke="#fff" stroke-width="3.5" fill="#f3a9c0"><path d="M50 34 C 32 10, 8 12, 11 30 C 13 44, 36 43, 50 34 Z"/><path d="M50 34 C 68 10, 92 12, 89 30 C 87 44, 64 43, 50 34 Z"/><path d="M48 38 C 40 52, 34 62, 29 70 L 46 61 Z"/><path d="M52 38 C 60 52, 66 62, 71 70 L 54 61 Z"/><circle cx="50" cy="34" r="8.5" fill="#e893ab"/></g></svg></div>
+    <div class="awning"><div class="brand">Grace's House</div></div>
+    <div class="body">
+      <div class="window"><div class="flowers"><span>🌷</span><span>🌸</span><span>🌷</span></div><div class="box"></div></div>
+      <div class="door"><div class="sign">Welcome</div><div class="knob"></div></div>
+    </div>
+  </div>
+  <div class="pill"><b>Click to open my world</b><span data-zh="点 击 房 门 · 开 启 我 的 小 世 界" data-en="Click the door to open my little world"></span></div>
+</section>
+
+<!-- ============ 3 ROOMS ============ -->
+<section class="screen" id="rooms">
+  <span class="spark" style="left:6%;top:12%">✦</span>
+  <span class="spark" style="right:7%;bottom:16%;font-size:12px;animation-delay:1s">✦</span>
+  <span class="spark" style="left:12%;bottom:24%;animation-delay:1.6s">✧</span>
+  <div class="dh">
+    <div class="dh-roof"><div class="brand">Grace's Home</div></div>
+    <div class="dh-body">
+      <div class="dh-wall"></div>
+      <div class="dh-rooms">
+        <!-- 左侧墙条：窗户 + 小门 -->
+        <div class="dh-left">
+          <div class="lwin"><i class="curt l"></i><i class="curt r"></i><div class="box">🌷🌸🌷</div></div>
+          <div class="ldoor"><span>Grace</span></div>
+        </div>
+        <!-- 右侧：一个完整的小房间，上下两层 -->
+        <div class="dh-main">
+          <div class="dh-divider"></div>
+
+          <!-- 二楼卧室：床 → 自我介绍 -->
+          <div class="zone zone-bed" onclick="go('about')">
+            <div class="wallart"><i>🖼</i><i>♥</i><i>☁</i></div>
+            <div class="heartframe">♡</div>
+            <div class="moon">🌙</div>
+            <div class="bed">
+              <div class="headboard"></div>
+              <div class="pillow"></div><div class="pillow p2"></div>
+              <div class="mattress"></div><div class="quilt"></div><div class="footboard"></div>
+            </div>
+            <div class="cat">😸</div>
+            <div class="tag"><span>🛏</span><b data-zh="床 · 自我介绍" data-en="Bed · About Me"></b></div>
+          </div>
+
+          <!-- 二楼床头柜 → 作品集 -->
+          <div class="zone zone-stand" onclick="go('works')">
+            <div class="lamp"><div class="shade"></div><div class="stick"></div></div>
+            <div class="nightstand"><div class="knobs"><i></i><i></i></div></div>
+            <div class="tag"><span>🕯</span><b data-zh="床头柜 · 作品集" data-en="Stand · Works"></b></div>
+          </div>
+
+          <!-- 一楼书桌 → 实习经历 -->
+          <div class="zone zone-desk" onclick="go('diary')">
+            <div class="pinup">📌</div>
+            <div class="desk"></div><div class="chair"></div>
+            <div class="tag"><span>💻</span><b data-zh="书桌 · 实习经历" data-en="Desk · Internship"></b></div>
+          </div>
+
+          <!-- 一楼书架 → 教育经历 -->
+          <div class="zone zone-shelf" onclick="go('edu')">
+            <div class="bookshelf">
+              <div class="shelfrow"><i class="bk" style="height:20px;background:#e893ab"></i><i class="bk" style="height:26px;background:#f3d2a0"></i><i class="bk" style="height:18px;background:#d9b8d8"></i><i class="bk" style="height:24px;background:#f6b8c4"></i></div>
+              <div class="shelfrow"><i class="bk" style="height:23px;background:#f0c0cd"></i><i class="bk" style="height:19px;background:#cbb89a"></i><i class="bk" style="height:25px;background:#e893ab"></i></div>
+              <div class="shelfrow"><i class="bk" style="height:18px;background:#f3d2a0"></i><i class="bk" style="height:23px;background:#d9b8d8"></i><i class="bk" style="height:20px;background:#f6b8c4"></i></div>
+            </div>
+            <div class="plant"><div class="leaf"></div><div class="pot"></div></div>
+            <div class="rug"></div>
+            <div class="tag"><span>📚</span><b data-zh="书架 · 教育经历" data-en="Shelf · Education"></b></div>
+          </div>
+        </div>
+      </div>
+      <div class="dh-door" onclick="go('house')">
+        <span class="pin" style="left:12px;top:16%;transform:rotate(-8deg)">🐰</span>
+        <span class="pin" style="right:12px;top:34%;transform:rotate(7deg)">🌷</span>
+        <span class="pin" style="left:16px;bottom:20%;transform:rotate(5deg)">🎀</span>
+        <span class="go" data-zh="关门 · 回到小房子" data-en="Close · Back"></span>
+      </div>
+    </div>
+    <div class="dh-base"></div>
+    <div class="dh-shadow"></div>
+  </div>
+  <div class="pill"><b>Welcome home</b><span data-zh="点 击 房 间 去 往 不 同 的 小 世 界 · 点 右 侧 门 关 上 房 子" data-en="Click a room to explore · click the door to close"></span></div>
+</section>
+
+<!-- ============ 4 WORKS ============ -->
+<section class="screen env-page" id="works">
+  <svg class="swan" style="left:8%;top:30%" width="86" height="70" viewBox="0 0 86 70">
+    <path d="M20 52 C 8 52, 6 40, 16 36 C 14 24, 26 16, 34 22 C 36 12, 50 10, 54 20 C 58 16, 66 20, 62 28 C 70 32, 70 46, 58 50 C 60 58, 50 64, 42 60 L 30 64 C 22 64, 18 58, 20 52 Z" fill="#fff" stroke="#e8d5c4" stroke-width="1.5"/>
+    <circle cx="45" cy="20" r="1.6" fill="#b98a7d"/><path d="M52 18 l 8 2 -8 3 Z" fill="#e8a34e"/>
+  </svg>
+  <svg class="swan" style="left:6%;bottom:14%;transform:scaleX(-1) scale(.8)" width="86" height="70" viewBox="0 0 86 70">
+    <path d="M20 52 C 8 52, 6 40, 16 36 C 14 24, 26 16, 34 22 C 36 12, 50 10, 54 20 C 58 16, 66 20, 62 28 C 70 32, 70 46, 58 50 C 60 58, 50 64, 42 60 L 30 64 C 22 64, 18 58, 20 52 Z" fill="#fff" stroke="#e8d5c4" stroke-width="1.5"/>
+    <circle cx="45" cy="20" r="1.6" fill="#b98a7d"/><path d="M52 18 l 8 2 -8 3 Z" fill="#e8a34e"/>
+  </svg>
+  <div class="env">
+    <div class="env-body"></div>
+    <svg class="flap-svg" viewBox="0 0 640 172" preserveAspectRatio="none">
+      <defs><linearGradient id="wfg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbd9e2"/><stop offset="1" stop-color="#f6c3d2"/></linearGradient></defs>
+      <polygon points="1,1 639,1 320,170" fill="url(#wfg)"/>
+      <polygon points="4,3 636,3 320,166" fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="0.5 13" stroke-linecap="round"/>
+      <polygon points="10,6 630,6 320,158" fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="2 9" stroke-linecap="round" opacity=".85"/>
+    </svg>
+    <svg class="lace-sheet" viewBox="0 0 560 380" style="filter:drop-shadow(0 12px 26px rgba(190,130,110,.2))"><path d="M 9 0 M 10 10 A 9 9 0 0 1 28 10 A 9 9 0 0 1 46 10 A 9 9 0 0 1 64 10 A 9 9 0 0 1 82 10 A 9 9 0 0 1 100 10 A 9 9 0 0 1 118 10 A 9 9 0 0 1 136 10 A 9 9 0 0 1 154 10 A 9 9 0 0 1 172 10 A 9 9 0 0 1 190 10 A 9 9 0 0 1 208 10 A 9 9 0 0 1 226 10 A 9 9 0 0 1 244 10 A 9 9 0 0 1 262 10 A 9 9 0 0 1 280 10 A 9 9 0 0 1 298 10 A 9 9 0 0 1 316 10 A 9 9 0 0 1 334 10 A 9 9 0 0 1 352 10 A 9 9 0 0 1 370 10 A 9 9 0 0 1 388 10 A 9 9 0 0 1 406 10 A 9 9 0 0 1 424 10 A 9 9 0 0 1 442 10 A 9 9 0 0 1 460 10 A 9 9 0 0 1 478 10 A 9 9 0 0 1 496 10 A 9 9 0 0 1 514 10 A 9 9 0 0 1 532 10 A 9 9 0 0 1 550 10 A 9 9 0 0 1 550 19 A 9 9 0 0 1 550 37 A 9 9 0 0 1 550 55 A 9 9 0 0 1 550 73 A 9 9 0 0 1 550 91 A 9 9 0 0 1 550 109 A 9 9 0 0 1 550 127 A 9 9 0 0 1 550 145 A 9 9 0 0 1 550 163 A 9 9 0 0 1 550 181 A 9 9 0 0 1 550 199 A 9 9 0 0 1 550 217 A 9 9 0 0 1 550 235 A 9 9 0 0 1 550 253 A 9 9 0 0 1 550 271 A 9 9 0 0 1 550 289 A 9 9 0 0 1 550 307 A 9 9 0 0 1 550 325 A 9 9 0 0 1 550 343 A 9 9 0 0 1 550 361 A 9 9 0 0 1 550 379 A 9 9 0 0 1 541 379 A 9 9 0 0 1 532 379 A 9 9 0 0 1 514 379 A 9 9 0 0 1 496 379 A 9 9 0 0 1 478 379 A 9 9 0 0 1 460 379 A 9 9 0 0 1 442 379 A 9 9 0 0 1 424 379 A 9 9 0 0 1 406 379 A 9 9 0 0 1 388 379 A 9 9 0 0 1 370 379 A 9 9 0 0 1 352 379 A 9 9 0 0 1 334 379 A 9 9 0 0 1 316 379 A 9 9 0 0 1 298 379 A 9 9 0 0 1 280 379 A 9 9 0 0 1 262 379 A 9 9 0 0 1 244 379 A 9 9 0 0 1 226 379 A 9 9 0 0 1 208 379 A 9 9 0 0 1 190 379 A 9 9 0 0 1 172 379 A 9 9 0 0 1 154 379 A 9 9 0 0 1 136 379 A 9 9 0 0 1 118 379 A 9 9 0 0 1 100 379 A 9 9 0 0 1 82 379 A 9 9 0 0 1 64 379 A 9 9 0 0 1 46 379 A 9 9 0 0 1 28 379 A 9 9 0 0 1 10 379 A 9 9 0 0 1 10 370 A 9 9 0 0 1 10 352 A 9 9 0 0 1 10 334 A 9 9 0 0 1 10 316 A 9 9 0 0 1 10 298 A 9 9 0 0 1 10 280 A 9 9 0 0 1 10 262 A 9 9 0 0 1 10 244 A 9 9 0 0 1 10 226 A 9 9 0 0 1 10 208 A 9 9 0 0 1 10 190 A 9 9 0 0 1 10 172 A 9 9 0 0 1 10 154 A 9 9 0 0 1 10 136 A 9 9 0 0 1 10 118 A 9 9 0 0 1 10 100 A 9 9 0 0 1 10 82 A 9 9 0 0 1 10 64 A 9 9 0 0 1 10 46 A 9 9 0 0 1 10 28 A 9 9 0 0 1 10 10 A 9 9 0 0 1 10 10 Z" fill="#fffdfb" stroke="#f3d7e0" stroke-width="1.5"/><rect x="20" y="20" width="520" height="349" rx="8" fill="none" stroke="#ecc3d2" stroke-width="1.3" stroke-dasharray="5 5" opacity=".8"/><circle cx="34" cy="28" r="2.4" fill="#f0c2d0"/><circle cx="34" cy="361" r="2.4" fill="#f0c2d0"/><circle cx="54" cy="28" r="2.4" fill="#f0c2d0"/><circle cx="54" cy="361" r="2.4" fill="#f0c2d0"/><circle cx="74" cy="28" r="2.4" fill="#f0c2d0"/><circle cx="74" cy="361" r="2.4" fill="#f0c2d0"/><circle cx="94" cy="28" r="2.4" fill="#f0c2d0"/><circle cx="94" cy="361" r="2.4" fill="#f0c2d0"/><circle cx="114" cy="28" r="2.4" fill="#f0c2d0"/><circle cx="114" cy="361" r="2.4" fill="#f0c2d0"/><circle cx="134" cy="28" r="2.4" fill="#f0c2d0"/><circle cx="134" cy="361" r="2.4" fill="#f0c2d0"/><circle cx="154" cy="28" r="2.4" fill="#f0c2d0"/><circle cx="154" cy="361" r="2.4" fill="#f0c2d0"/><circle cx="174" cy="28" r="2.4" fill="#f0c2d0"/><circle cx="174" cy="361" r="2.4" fill="#f0c2d0"/><circle cx="194" cy="28" r="2.4" fill="#f0c2d0"/><circle cx="194" cy="361" r="2.4" fill="#f0c2d0"/><circle cx="214" cy="28" r="2.4" fill="#f0c2d0"/><circle cx="214" cy="361" r="2.4" fill="#f0c2d0"/><circle cx="234" cy="28" r="2.4" fill="#f0c2d0"/><circle cx="234" cy="361" r="2.4" fill="#f0c2d0"/><circle cx="254" cy="28" r="2.4" fill="#f0c2d0"/><circle cx="254" cy="361" r="2.4" fill="#f0c2d0"/><circle cx="274" cy="28" r="2.4" fill="#f0c2d0"/><circle cx="274" cy="361" r="2.4" fill="#f0c2d0"/><circle cx="294" cy="28" r="2.4" fill="#f0c2d0"/><circle cx="294" cy="361" r="2.4" fill="#f0c2d0"/><circle cx="314" cy="28" r="2.4" fill="#f0c2d0"/><circle cx="314" cy="361" r="2.4" fill="#f0c2d0"/><circle cx="334" cy="28" r="2.4" fill="#f0c2d0"/><circle cx="334" cy="361" r="2.4" fill="#f0c2d0"/><circle cx="354" cy="28" r="2.4" fill="#f0c2d0"/><circle cx="354" cy="361" r="2.4" fill="#f0c2d0"/><circle cx="374" cy="28" r="2.4" fill="#f0c2d0"/><circle cx="374" cy="361" r="2.4" fill="#f0c2d0"/><circle cx="394" cy="28" r="2.4" fill="#f0c2d0"/><circle cx="394" cy="361" r="2.4" fill="#f0c2d0"/><circle cx="414" cy="28" r="2.4" fill="#f0c2d0"/><circle cx="414" cy="361" r="2.4" fill="#f0c2d0"/><circle cx="434" cy="28" r="2.4" fill="#f0c2d0"/><circle cx="434" cy="361" r="2.4" fill="#f0c2d0"/><circle cx="454" cy="28" r="2.4" fill="#f0c2d0"/><circle cx="454" cy="361" r="2.4" fill="#f0c2d0"/><circle cx="474" cy="28" r="2.4" fill="#f0c2d0"/><circle cx="474" cy="361" r="2.4" fill="#f0c2d0"/><circle cx="494" cy="28" r="2.4" fill="#f0c2d0"/><circle cx="494" cy="361" r="2.4" fill="#f0c2d0"/><circle cx="514" cy="28" r="2.4" fill="#f0c2d0"/><circle cx="514" cy="361" r="2.4" fill="#f0c2d0"/><circle cx="28" cy="44" r="2.4" fill="#f0c2d0"/><circle cx="532" cy="44" r="2.4" fill="#f0c2d0"/><circle cx="28" cy="64" r="2.4" fill="#f0c2d0"/><circle cx="532" cy="64" r="2.4" fill="#f0c2d0"/><circle cx="28" cy="84" r="2.4" fill="#f0c2d0"/><circle cx="532" cy="84" r="2.4" fill="#f0c2d0"/><circle cx="28" cy="104" r="2.4" fill="#f0c2d0"/><circle cx="532" cy="104" r="2.4" fill="#f0c2d0"/><circle cx="28" cy="124" r="2.4" fill="#f0c2d0"/><circle cx="532" cy="124" r="2.4" fill="#f0c2d0"/><circle cx="28" cy="144" r="2.4" fill="#f0c2d0"/><circle cx="532" cy="144" r="2.4" fill="#f0c2d0"/><circle cx="28" cy="164" r="2.4" fill="#f0c2d0"/><circle cx="532" cy="164" r="2.4" fill="#f0c2d0"/><circle cx="28" cy="184" r="2.4" fill="#f0c2d0"/><circle cx="532" cy="184" r="2.4" fill="#f0c2d0"/><circle cx="28" cy="204" r="2.4" fill="#f0c2d0"/><circle cx="532" cy="204" r="2.4" fill="#f0c2d0"/><circle cx="28" cy="224" r="2.4" fill="#f0c2d0"/><circle cx="532" cy="224" r="2.4" fill="#f0c2d0"/><circle cx="28" cy="244" r="2.4" fill="#f0c2d0"/><circle cx="532" cy="244" r="2.4" fill="#f0c2d0"/><circle cx="28" cy="264" r="2.4" fill="#f0c2d0"/><circle cx="532" cy="264" r="2.4" fill="#f0c2d0"/><circle cx="28" cy="284" r="2.4" fill="#f0c2d0"/><circle cx="532" cy="284" r="2.4" fill="#f0c2d0"/><circle cx="28" cy="304" r="2.4" fill="#f0c2d0"/><circle cx="532" cy="304" r="2.4" fill="#f0c2d0"/><circle cx="28" cy="324" r="2.4" fill="#f0c2d0"/><circle cx="532" cy="324" r="2.4" fill="#f0c2d0"/><circle cx="28" cy="344" r="2.4" fill="#f0c2d0"/><circle cx="532" cy="344" r="2.4" fill="#f0c2d0"/><circle cx="42.0" cy="36.0" r="3.4" fill="#f6cddd"/><circle cx="37.9" cy="41.7" r="3.4" fill="#f6cddd"/><circle cx="31.1" cy="39.5" r="3.4" fill="#f6cddd"/><circle cx="31.1" cy="32.5" r="3.4" fill="#f6cddd"/><circle cx="37.9" cy="30.3" r="3.4" fill="#f6cddd"/><circle cx="36" cy="36" r="2.6" fill="#e8a4bc"/><circle cx="530.0" cy="36.0" r="3.4" fill="#f6cddd"/><circle cx="525.9" cy="41.7" r="3.4" fill="#f6cddd"/><circle cx="519.1" cy="39.5" r="3.4" fill="#f6cddd"/><circle cx="519.1" cy="32.5" r="3.4" fill="#f6cddd"/><circle cx="525.9" cy="30.3" r="3.4" fill="#f6cddd"/><circle cx="524" cy="36" r="2.6" fill="#e8a4bc"/><circle cx="42.0" cy="353.0" r="3.4" fill="#f6cddd"/><circle cx="37.9" cy="358.7" r="3.4" fill="#f6cddd"/><circle cx="31.1" cy="356.5" r="3.4" fill="#f6cddd"/><circle cx="31.1" cy="349.5" r="3.4" fill="#f6cddd"/><circle cx="37.9" cy="347.3" r="3.4" fill="#f6cddd"/><circle cx="36" cy="353" r="2.6" fill="#e8a4bc"/><circle cx="530.0" cy="353.0" r="3.4" fill="#f6cddd"/><circle cx="525.9" cy="358.7" r="3.4" fill="#f6cddd"/><circle cx="519.1" cy="356.5" r="3.4" fill="#f6cddd"/><circle cx="519.1" cy="349.5" r="3.4" fill="#f6cddd"/><circle cx="525.9" cy="347.3" r="3.4" fill="#f6cddd"/><circle cx="524" cy="353" r="2.6" fill="#e8a4bc"/></svg>
+    <div class="frames">
+      <div class="ph" onclick="go('worksPhoto')"><img class="cover" src="assets/photo-2.jpg" alt=""><span class="lbl" data-zh="摄影作品" data-en="Photography"></span>
+        <span class="pearl-dot" style="left:-4px;top:-4px"></span><span class="pearl-dot" style="right:-4px;top:-4px"></span><span class="pearl-dot" style="left:-4px;bottom:-4px"></span><span class="pearl-dot" style="right:-4px;bottom:-4px"></span></div>
+      <div class="ph" onclick="go('worksWeb')"><img class="cover" src="assets/cover-web.png" alt=""><span class="lbl" data-zh="网页设计" data-en="Web Design"></span>
+        <span class="pearl-dot" style="left:-4px;top:-4px"></span><span class="pearl-dot" style="right:-4px;top:-4px"></span><span class="pearl-dot" style="left:-4px;bottom:-4px"></span><span class="pearl-dot" style="right:-4px;bottom:-4px"></span></div>
+      <div class="ph" onclick="openSoon()"><div class="mini-cam"></div><span class="lbl" data-zh="敬请期待" data-en="Coming Soon"></span>
+        <span class="pearl-dot" style="left:-4px;top:-4px"></span><span class="pearl-dot" style="right:-4px;top:-4px"></span><span class="pearl-dot" style="left:-4px;bottom:-4px"></span><span class="pearl-dot" style="right:-4px;bottom:-4px"></span></div>
+    </div>
+    <div class="env-front"></div>
+    <div class="env-script"><div class="t">Petal Danse</div><div class="z" data-zh="我 的 作 品 集" data-en="M Y   P O R T F O L I O"></div></div>
+    <div class="chips">
+      <span class="on" onclick="go('worksPhoto')">📷&nbsp;<span data-zh="摄影作品" data-en="Photography"></span>&nbsp;⟶</span>
+      <span class="on" onclick="go('worksWeb')">🌐&nbsp;<span data-zh="网页设计" data-en="Web Design"></span>&nbsp;⟶</span>
+      <span>✨&nbsp;<span data-zh="更多系列 · 敬请期待" data-en="More · Coming Soon"></span></span>
+    </div>
+  </div>
+  <div class="stamp"><div>🏰</div></div>
+  <div class="pearl" style="left:21%;top:78%;width:9px;height:9px"></div>
+  <div class="pearl" style="right:22%;top:74%;width:7px;height:7px"></div>
+</section>
+
+
+<!-- ============ 4b WORKS · 网页设计 ============ -->
+<section class="screen paper-page" id="worksWeb">
+  <span class="spark" style="left:8%;top:16%">✦</span>
+  <span class="spark" style="right:9%;bottom:18%;animation-delay:.8s">✧</span>
+  <div class="detail">
+    <div class="d-head"><div class="t">Web Design</div><div class="z" data-zh="网 页 设 计 · 作 品 集" data-en="W E B  D E S I G N  ·  P O R T F O L I O"></div></div>
+    <div class="d-grid">
+      <div class="wcard" onclick="openSite('works/demon.html','梦境博物馆 · 沉沦之杯')"><div class="btop"><i></i><i></i><i></i></div><div class="shot">🍷</div>
+        <h4 data-zh="梦境博物馆 · 沉沦之杯" data-en="Dream Museum · Chalice"></h4>
+        <p data-zh="塔罗「恶魔」牌沉浸式网页 · 点击进入完整网站" data-en="Immersive tarot site · click to enter"></p>
+        <div class="ptags"><span>沉浸式叙事</span><span>动效设计</span></div></div>
+      <div class="wcard" onclick="openSite('works/death.html','梦境博物馆 · 终结')"><div class="btop"><i></i><i></i><i></i></div><div class="shot">⏳</div>
+        <h4 data-zh="梦境博物馆 · 终结" data-en="Dream Museum · The End"></h4>
+        <p data-zh="塔罗「死神」牌沉浸式网页 · 点击进入完整网站" data-en="Immersive tarot site · click to enter"></p>
+        <div class="ptags"><span>视觉叙事</span><span>交互体验</span></div></div>
+      <div class="wcard" onclick="openSite('works/priestess.html','女祭司 · 启示之旅')"><div class="btop"><i></i><i></i><i></i></div><div class="shot">🌙</div>
+        <h4 data-zh="女祭司 · 启示之旅" data-en="The High Priestess · Revelation"></h4>
+        <p data-zh="塔罗「女祭司」牌沉浸式网页 · 点击进入完整网站" data-en="Immersive tarot site · click to enter"></p>
+        <div class="ptags"><span>神秘美学</span><span>网页设计</span></div></div>
+    </div>
+        <a class="back-chip" onclick="go('works')">⟶&nbsp;<span data-zh="回到作品集" data-en="Back to Works"></span></a>
+  </div>
+</section>
+
+<!-- ============ 4c WORKS · 摄影作品 ============ -->
+<section class="screen paper-page" id="worksPhoto">
+  <span class="spark" style="right:8%;top:14%">✦</span>
+  <span class="spark" style="left:9%;bottom:22%;animation-delay:.6s">✧</span>
+  <div class="detail">
+    <div class="d-head"><div class="t">Photography</div><div class="z" data-zh="摄 影 作 品 · 集" data-en="P H O T O G R A P H Y"></div></div>
+    <div class="d-sub" data-zh="市 井 人 间 · 黑 白 纪 实 系 列" data-en="S T R E E T  L I F E  ·  B W  S E R I E S"></div>
+    <div class="d-grid photos">
+      <div class="pcard" style="--rot:-3deg" onclick="viewPhoto('assets/photo-1.jpg','老手艺 · 清朝馄饨')"><div class="shot"><img src="assets/photo-1.jpg" alt="p1"></div><p data-zh="老手艺 · 清朝馄饨" data-en="Old Craft · Wonton"></p></div>
+      <div class="pcard" style="--rot:2deg" onclick="viewPhoto('assets/photo-2.jpg','茶馆 · 晨话')"><div class="shot"><img src="assets/photo-2.jpg" alt="p2"></div><p data-zh="茶馆 · 晨话" data-en="Teahouse · Morning"></p></div>
+      <div class="pcard" style="--rot:-2deg" onclick="viewPhoto('assets/photo-3.jpg','巷 · 光影')"><div class="shot"><img src="assets/photo-3.jpg" alt="p3"></div><p data-zh="巷 · 光影" data-en="Alley · Light"></p></div>
+      <div class="pcard" style="--rot:3deg" onclick="viewPhoto('assets/photo-4.jpg','旅途 · 车窗')"><div class="shot"><img src="assets/photo-4.jpg" alt="p4"></div><p data-zh="旅途 · 车窗" data-en="Journey · Window"></p></div>
+      <div class="pcard" style="--rot:-2deg" onclick="viewPhoto('assets/photo-5.jpg','市集 · 烟火')"><div class="shot"><img src="assets/photo-5.jpg" alt="p5"></div><p data-zh="市集 · 烟火" data-en="Market · Life"></p></div>
+    </div>
+        <a class="back-chip" onclick="go('works')">⟶&nbsp;<span data-zh="回到作品集" data-en="Back to Works"></span></a>
+  </div>
+</section>
+
+<!-- ============ 5 DIARY 实习 ============ -->
+<section class="screen paper-page" id="diary">
+  <span class="spark" style="left:8%;top:18%">✦</span>
+  <span class="spark" style="right:9%;top:70%;animation-delay:.8s">✧</span>
+  <div class="paper">
+    <div class="seal">💼</div>
+    <div class="head"><div class="t">Dear Diary</div><div class="z" data-zh="我 的 实 习 手 帐" data-en="M Y   I N T E R N S H I P"></div></div>
+    <div class="tl">
+      <div class="item"><div class="dot"></div>
+        <h4 data-zh="思为道国际文化传媒（北京）· 摄影实习生" data-en="SWD Int'l Culture & Media · Photo Intern"><span>2025.07 — 2025.08</span></h4>
+        <p data-zh="协助制定广告宣传创意方案；运用 Photoshop 调整图像色调与色彩搭配，提升宣传物料视觉效果；协助官网内容编辑与排版，并与设计、市场团队协作推进项目。" data-en="Assisted campaign creative planning; retouched images with Photoshop; edited and laid out website content; collaborated with design & marketing teams."></p></div>
+      <div class="item"><div class="dot"></div>
+        <h4 data-zh="新华网股份有限公司 · 产经中心摄影助理" data-en="XinhuaNet · Photo Assistant"><span>2025.06 — 2025.07</span></h4>
+        <p data-zh="围绕公共社会议题实地调研、收集视觉素材，支持多媒体新闻报道的拍摄与编辑；参与社交媒体帖子文案撰写与内容编辑，提升受众参与度与传播效果。" data-en="Field research on public topics; supported multimedia news shooting & editing; wrote and edited social posts to boost engagement."></p></div>
+      <div class="item"><div class="dot"></div>
+        <h4 data-zh="校园 · 艺术团舞蹈社负责人" data-en="Campus · Dance Club Leader"><span>2023.09 — 2024.09</span></h4>
+        <p data-zh="统筹 30 余名社员的排练、演出与活动策划，负责舞台设计、背景视觉及机位布置；参与艺术团社媒推广，负责视频剪辑与内容创作。" data-en="Led 30+ members in rehearsals, shows and planning; managed stage visuals & camera setups; produced promo videos."></p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 6 EDU 教育 ============ -->
+<section class="screen paper-page" id="edu">
+  <span class="spark" style="right:8%;top:16%">✦</span>
+  <span class="spark" style="left:9%;bottom:20%;animation-delay:.6s">✧</span>
+  <div class="paper">
+    <div class="seal">🎓</div>
+    <div class="head"><div class="t">Campus Time</div><div class="z" data-zh="我 的 教 育 经 历" data-en="M Y   E D U C A T I O N"></div></div>
+    <div class="tl">
+      <div class="item"><div class="dot"></div>
+        <h4 data-zh="香港岭南大学 · 硕士 · 艺术科技与商业" data-en="Lingnan University · MA Arts Tech & Business"><span data-zh="2026.09 — 至今" data-en="2026.09 — present"></span></h4>
+        <p data-zh="正在攻读艺术科技与商业硕士，探索艺术 × 科技 × 商业碰撞出的新可能。" data-en="Exploring where art, technology and business collide."></p></div>
+      <div class="item"><div class="dot"></div>
+        <h4 data-zh="北京工商大学嘉华学院 · 本科 · 摄影专业" data-en="BTBU Jiahua College · B.A. Photography"><span>2022.09 — 2026.06</span></h4>
+        <p data-zh="系统学习摄影创作、影像语言与后期制作；熟练使用 Adobe Photoshop 进行调色与视觉优化。" data-en="Studied photography, visual language and post-production; skilled in Adobe Photoshop."></p></div>
+      <div class="item"><div class="dot"></div>
+        <h4 data-zh="香港大学交流项目" data-en="HKU Exchange Programme"><span>2023.11</span></h4>
+        <p data-zh="团队创意提案《Boom：基于香港大学的文化融合展示》获小组展示竞赛第四名，锻炼跨文化协作与公开演讲能力。" data-en="Team proposal 'Boom' won 4th place in the group presentation competition."></p></div>
+      <div class="item"><div class="dot"></div>
+        <h4 data-zh="语言与技能" data-en="Languages & Skills"><span>Certificates</span></h4>
+        <p data-zh="雅思 IELTS 6.0 · 普通话（母语）· Word / Excel / Adobe Photoshop" data-en="IELTS 6.0 · Mandarin (native) · Word / Excel / Adobe Photoshop"></p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 7 CONTACT ============ -->
+<section class="screen env-page" id="contact">
+  <div class="dear"><div class="t">Dear Grace</div><div class="z" data-zh="联 系 吧" data-en="C O N T A C T   M E"></div></div>
+  <div class="env">
+    <div class="env-body"></div>
+    <svg class="flap-svg" viewBox="0 0 600 162" preserveAspectRatio="none">
+      <defs><linearGradient id="cfg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbd9e2"/><stop offset="1" stop-color="#f6c3d2"/></linearGradient></defs>
+      <polygon points="1,1 599,1 300,160" fill="url(#cfg)"/>
+      <polygon points="4,3 596,3 300,157" fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="0.5 13" stroke-linecap="round"/>
+      <polygon points="10,6 590,6 300,150" fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="2 9" stroke-linecap="round" opacity=".85"/>
+    </svg>
+    <svg class="doily" viewBox="0 0 300 300" style="filter:drop-shadow(0 10px 22px rgba(190,130,110,.22))">
+      <circle cx="150" cy="150" r="137" fill="#fffdfb"/>
+      <circle cx="150" cy="150" r="137" fill="none" stroke="#ffffff" stroke-width="13" stroke-dasharray="1 19" stroke-linecap="round"/>
+      <circle cx="150" cy="150" r="124" fill="none" stroke="#fbe3ea" stroke-width="15" stroke-dasharray="14 12" stroke-linecap="round"/>
+      <circle cx="150" cy="150" r="106" fill="none" stroke="#ffffff" stroke-width="7" stroke-dasharray="2 10" stroke-linecap="round"/>
+      <circle cx="150" cy="150" r="94" fill="none" stroke="#f9dbe4" stroke-width="9" stroke-dasharray="17 13" stroke-linecap="round"/>
+      <circle cx="150" cy="150" r="80" fill="#fffefc" stroke="#f3d7e0" stroke-width="1.5"/>
+      <circle cx="150" cy="150" r="72" fill="none" stroke="#fbe3ea" stroke-width="4" stroke-dasharray="2 9" stroke-linecap="round"/>
+    </svg>
+    <div class="inside">
+      <div class="avatar-lace">
+        <div class="ph-in">
+          <img id="meImg2" src="me-contact.jpg" alt="me" onload="this.style.display='block';this.nextElementSibling.style.display='none'">
+          <div class="ph-fb"><div class="cam"></div><span data-zh="我的照片" data-en="My Photo"></span></div>
+        </div>
+        <span class="pearl-dot" style="left:-5px;top:-5px"></span>
+        <span class="pearl-dot" style="right:-5px;top:-5px"></span>
+        <span class="pearl-dot" style="left:-5px;bottom:-5px"></span>
+        <span class="pearl-dot" style="right:-5px;bottom:-5px"></span>
+      </div>
+      <div class="lace-card">
+        <div class="card">
+          <div class="row"><div class="ic">📱</div><b data-zh="内地电话" data-en="Mainland"></b><span>+86 188 1008 3555</span></div>
+          <div class="row"><div class="ic">☎️</div><b data-zh="香港电话" data-en="Hong Kong"></b><span>+852 5989 0344</span></div>
+          <div class="row"><div class="ic">💬</div><b data-zh="微信" data-en="WeChat"></b><span>Imnocongriia</span></div>
+          <div class="row"><div class="ic">✉</div><b data-zh="邮箱" data-en="Email"></b><span>yeziyuan618@126.com</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="stamp"><div>🏰</div></div>
+  <div class="pearl" style="left:22%;top:78%;width:9px;height:9px"></div>
+  <div class="pearl" style="right:23%;top:72%;width:7px;height:7px"></div>
+  <div class="pearl" style="right:28%;top:82%;width:5px;height:5px"></div>
+</section>
+
+<div id="homeBtn" onclick="go('rooms')"><span class="h">🏠</span><span data-zh="回到小房子" data-en="Back to My House"></span></div>
+
+<!-- lightbox -->
+<div id="siteViewer">
+  <div class="bar"><span class="tt" id="svTitle"></span>
+    <span style="display:flex;gap:16px;align-items:center">
+      <span class="newtab" onclick="openSiteTab()">↗ 新窗口打开 / New Tab</span>
+      <span class="x" onclick="closeSite()">✕ 关闭 / Close</span>
+    </span></div>
+  <div class="sv-loading" id="svLoading"><div class="ring"></div><p data-zh="作品加载中…单件作品约 20~30MB，首次打开需要几秒钟" data-en="Loading… each work is 20-30MB, first open takes a few seconds"></p><p class="hint" id="svSlow" style="display:none"></p></div>
+  <iframe id="svFrame" src="about:blank" onload="document.getElementById('svLoading').style.display='none'"></iframe>
+</div>
+
+<div id="lightbox" onclick="closeWork(event)">
+  <div class="box">
+    <span class="x" onclick="closeWork(event,true)">✕</span>
+    <div class="art">🎨</div>
+    <h3 id="lbTitle">Work</h3>
+    <p data-zh="作品详情占位：把作品图和介绍放到这里～" data-en="Work detail placeholder: put your image & description here."></p>
+  </div>
+</div>
+
+<script>
+/* ---------- navigation ---------- */
+function go(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('#topnav a').forEach(a=>a.classList.remove('on'));
+  const map={rooms:'rooms',about:'about',home:'home',house:'home',works:'works',worksWeb:'works',worksPhoto:'works',diary:'diary',edu:'edu',contact:'contact'};
+  const nav=document.querySelector('#topnav a[data-nav="'+map[id]+'"]');
+  if(nav)nav.classList.add('on');
+  const hb=document.getElementById('homeBtn');
+  hb.style.display=(id==='home'||id==='house')?'none':'flex';
+}
+function openHouse(){
+  const h=document.getElementById('theHouse');
+  if(h.classList.contains('opening'))return;
+  h.classList.add('opening');
+  setTimeout(()=>{h.classList.remove('opening');go('rooms');},650);
+}
+
+/* ---------- lightbox ---------- */
+function openSoon(){
+  document.querySelector('#lightbox .art').innerHTML='🌸';
+  document.getElementById('lbTitle').textContent='Coming Soon';
+  document.getElementById('lightbox').classList.add('show');
+}
+function viewPhoto(src,title){
+  document.querySelector('#lightbox .art').innerHTML='<img src="'+src+'" alt="">';
+  document.getElementById('lbTitle').textContent=title;
+  document.getElementById('lightbox').classList.add('show');
+}
+let svTimer=null;
+function openSite(path,title){
+  document.getElementById('svFrame').src=path;
+  document.getElementById('svTitle').textContent=title;
+  const box=document.getElementById('siteViewer');
+  const ld=document.getElementById('svLoading');
+  ld.style.display='flex';
+  document.getElementById('svSlow').style.display='none';
+  box.classList.add('show');
+  clearTimeout(svTimer);
+  svTimer=setTimeout(function(){
+    if(ld.style.display!=='none'){
+      var h=document.getElementById('svSlow');
+      h.innerHTML='打开太慢或失败？<a href="'+path+'" target="_blank" style="color:#fff">点此在新标签页打开 ↗</a>';
+      h.style.display='block';
+    }
+  },20000);
+}
+function openSiteTab(){
+  var f=document.getElementById('svFrame');
+  if(f.src!=='about:blank')window.open(f.src,'_blank');
+}
+function closeSite(){
+  clearTimeout(svTimer);
+  document.getElementById('siteViewer').classList.remove('show');
+  document.getElementById('svFrame').src='about:blank';
+}
+function closeWork(e,force){
+  if(force||e.target.id==='lightbox')document.getElementById('lightbox').classList.remove('show');
+}
+
+/* ---------- language ---------- */
+let lang=localStorage.getItem('gracelang')||'zh';
+function applyLang(){
+  document.querySelectorAll('[data-zh]').forEach(el=>{
+    el.textContent = (lang==='zh')? el.dataset.zh : el.dataset.en;
+  });
+  document.getElementById('langLabel').textContent = (lang==='zh')?'EN / 英':'中文 / 中';
+  document.documentElement.lang = (lang==='zh')?'zh-CN':'en';
+}
+function toggleLang(){
+  lang = (lang==='zh')?'en':'zh';
+  localStorage.setItem('gracelang',lang);
+  applyLang();
+}
+applyLang();
+
+/* ---------- 全站装饰注入（神圣拱廊 + 蝴蝶 + 光晕） ---------- */
+const BTF_SVG = '<svg width="26" height="22" viewBox="0 0 26 22">'
+ + '<path d="M13 11 C 6 2, 0 4, 2 10 C 3 15, 9 15, 13 11 Z" fill="#f3a9c0" opacity=".9"/>'
+ + '<path d="M13 11 C 20 2, 26 4, 24 10 C 23 15, 17 15, 13 11 Z" fill="#f6bfcf" opacity=".9"/>'
+ + '<path d="M13 11 C 9 15, 7 19, 8 21 M13 11 C 17 15, 19 19, 18 21" stroke="#e893ab" stroke-width="1.2" fill="none"/>'
+ + '<ellipse cx="13" cy="11" rx="1.4" ry="4" fill="#c98aa0"/></svg>';
+const ARCHES = '<svg class="arches" viewBox="0 0 1200 620" preserveAspectRatio="xMidYMax meet">'
+ + '<g fill="none" stroke="#d998ae">'
+ + '<path d="M260 620 V300 A340 340 0 0 1 940 300 V620" stroke-width="3" opacity=".26"/>'
+ + '<path d="M340 620 V330 A260 260 0 0 1 860 330 V620" stroke-width="2.5" opacity=".36"/>'
+ + '<path d="M420 620 V360 A180 180 0 0 1 780 360 V620" stroke-width="2" opacity=".46"/>'
+ + '<path d="M500 620 V390 A100 100 0 0 1 700 390 V620" stroke-width="2" opacity=".52"/>'
+ + '</g><g fill="#e7c2cf" opacity=".3">'
+ + '<rect x="236" y="312" width="30" height="308" rx="12"/><rect x="934" y="312" width="30" height="308" rx="12"/></g></svg>';
+const DECOR = '<div class="bg-sacred">'
+ + '<div class="beam"></div>'
+ + '<div class="bloom" style="left:5%;top:16%;width:220px;height:220px;background:radial-gradient(circle,#f9cdd9,transparent 70%)"></div>'
+ + '<div class="bloom" style="right:4%;bottom:8%;width:270px;height:270px;background:radial-gradient(circle,#f3d9e2,transparent 70%)"></div>'
+ + '<div class="bloom" style="left:38%;top:4%;width:300px;height:200px;background:radial-gradient(circle,#fce9ef,transparent 70%)"></div>'
+ + ARCHES
+ + '<div class="btf" style="left:9%;top:26%">' + BTF_SVG + '</div>'
+ + '<div class="btf b2" style="right:11%;top:20%">' + BTF_SVG + '</div>'
+ + '<div class="btf b3" style="left:16%;bottom:22%">' + BTF_SVG + '</div>'
+ + '<div class="btf b2" style="right:19%;bottom:30%">' + BTF_SVG + '</div>'
+ + '</div>';
+document.querySelectorAll('.screen').forEach(sc => sc.insertAdjacentHTML('afterbegin', DECOR));
+</script>
+</body>
+</html>
